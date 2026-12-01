@@ -10,6 +10,17 @@ A lightweight **RocketMod** plugin for **Unturned** dedicated servers that autom
 
 ---
 
+## What Does It Do?
+
+Running a modded Unturned server makes it hard to keep track of hundreds or thousands of custom Steam Workshop item IDs. **ItemListExporter** solves this automatically:
+
+1. **Waits for all mods to load:** Once your server finishes loading the map and Steam Workshop items, it scans every registered item asset in memory.
+2. **Generates clean reference lists:** Writes a simple `ID - Item Name` text file (`items.txt`), a spreadsheet file (`items.csv`), a loaded Workshop mod summary (`workshop_mods.txt`), and a searchable offline web catalog (`items.html`).
+3. **Optional Discord delivery:** Can post summary embeds and the exported item/mod lists directly to your Discord channel via webhook.
+4. **Stays out of your way:** Runs off the main server thread and automatically unloads itself after exporting so it consumes zero resources while players are playing.
+
+---
+
 ## Download
 
 - Click **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** on GitHub (or open the **[release/](./release)** folder) to download **`ItemListExporter.dll`** or **`ItemListExporter-v1.0.0.zip`**.
