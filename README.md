@@ -23,7 +23,7 @@ Running a modded Unturned server makes it hard to keep track of hundreds or thou
 
 ## Download
 
-- Click **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** on GitHub (or open the **[release/](./release)** folder) to download **`ItemListExporter.dll`** or **`ItemListExporter-v1.0.0.zip`**.
+- Click **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** on GitHub (or open the **[release/](./release)** folder) to download **`ItemListExporter.dll`** or **`ItemListExporter-v1.1.0.zip`**.
 - Only the single `ItemListExporter.dll` file is needed — no extra libraries required.
 
 ---
@@ -38,7 +38,8 @@ Running a modded Unturned server makes it hard to keep track of hundreds or thou
   - `items.csv` — Spreadsheet format (`ID,Name,Type,Rarity,SizeX,SizeY,Origin,WorkshopFileId,GUID,Description`).
   - `workshop_mods.txt` — List of loaded Steam Workshop mods, item counts, Workshop IDs, and Steam links.
   - `items.html` — Modern dark-mode catalog you can open in any browser:
-    - **ID List** tab with live search, filters, sorting, and one-click `/give <id>` copy.
+    - **Basic / Advanced Mode Toggle:** Switch between a compact ID list (`Basic`) and full item specs (`Advanced`) showing **GUIDs**, internal **Asset Names**, **Slots**, **Max Stack**, **Flags**, and a full **Details** inspector modal.
+    - **ID List** tab with live search (by ID, GUID, asset name, item name, or mod), filters, sorting, and one-click `/give <id>` / GUID copy.
     - **Loaded Workshop Mods** tab with Steam links on mod names (hover to preview URL), copyable Workshop IDs on the right, and click-to-filter mod cards.
 - **Discord Webhook Embeds:** Paste your Discord webhook URL and set `EnableWebhook` to `true` to receive summary and Workshop mod embeds automatically (safe 6-second timeout so unreachable networks never freeze your server).
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Reflection;
@@ -72,20 +73,24 @@ namespace ItemListExporter.Services
 
         private static void WriteCsv(string path, List<ItemExportRecord> items)
         {
-            var sb = new StringBuilder(items.Count * 96);
-            sb.AppendLine("ID,Name,Type,Rarity,SizeX,SizeY,Origin,WorkshopFileId,GUID,Description");
+            var sb = new StringBuilder(items.Count * 128);
+            sb.AppendLine("ID,GUID,AssetName,Name,Type,Rarity,Slot,SizeX,SizeY,MaxAmount,Useable,Origin,WorkshopFileId,Description");
 
             foreach (ItemExportRecord item in items)
             {
                 sb.Append(item.Id).Append(',')
+                  .Append(EscapeCsv(item.Guid)).Append(',')
+                  .Append(EscapeCsv(item.AssetName)).Append(',')
                   .Append(EscapeCsv(item.Name)).Append(',')
                   .Append(EscapeCsv(item.Type)).Append(',')
                   .Append(EscapeCsv(item.Rarity)).Append(',')
+                  .Append(EscapeCsv(item.Slot)).Append(',')
                   .Append(item.SizeX).Append(',')
                   .Append(item.SizeY).Append(',')
+                  .Append(item.MaxAmount).Append(',')
+                  .Append(EscapeCsv(item.Useable)).Append(',')
                   .Append(EscapeCsv(item.OriginName)).Append(',')
                   .Append(item.WorkshopFileId).Append(',')
-                  .Append(EscapeCsv(item.Guid)).Append(',')
                   .AppendLine(EscapeCsv(item.Description));
             }
 
@@ -116,7 +121,7 @@ namespace ItemListExporter.Services
 
         private static void WriteHtml(string path, List<ItemExportRecord> items, ItemExportSummary summary)
         {
-            var dataJson = new StringBuilder(items.Count * 128);
+            var dataJson = new StringBuilder(items.Count * 180);
             dataJson.Append('[');
             for (int i = 0; i < items.Count; i++)
             {
@@ -124,10 +129,23 @@ namespace ItemListExporter.Services
                 ItemExportRecord item = items[i];
                 dataJson.Append('{')
                     .Append("\"id\":").Append(item.Id).Append(',')
+                    .Append("\"g\":").Append(JsonHelper.Quote(item.Guid)).Append(',')
+                    .Append("\"an\":").Append(JsonHelper.Quote(item.AssetName)).Append(',')
                     .Append("\"name\":").Append(JsonHelper.Quote(item.Name)).Append(',')
                     .Append("\"type\":").Append(JsonHelper.Quote(item.Type)).Append(',')
                     .Append("\"rarity\":").Append(JsonHelper.Quote(item.Rarity)).Append(',')
+                    .Append("\"sl\":").Append(JsonHelper.Quote(item.Slot)).Append(',')
                     .Append("\"size\":").Append(JsonHelper.Quote($"{item.SizeX}x{item.SizeY}")).Append(',')
+                    .Append("\"ma\":").Append(item.MaxAmount).Append(',')
+                    .Append("\"cm\":").Append(item.CountMin).Append(',')
+                    .Append("\"cx\":").Append(item.CountMax).Append(',')
+                    .Append("\"qm\":").Append(item.QualityMin).Append(',')
+                    .Append("\"qx\":").Append(item.QualityMax).Append(',')
+                    .Append("\"us\":").Append(JsonHelper.Quote(item.Useable)).Append(',')
+                    .Append("\"eq\":").Append(item.CanEquip ? "true" : "false").Append(',')
+                    .Append("\"uw\":").Append(item.CanUseUnderwater ? "true" : "false").Append(',')
+                    .Append("\"pr\":").Append(item.IsPro ? "true" : "false").Append(',')
+                    .Append("\"sp\":").Append(item.MoveSpeed.ToString("0.##", CultureInfo.InvariantCulture)).Append(',')
                     .Append("\"ws\":").Append(item.IsWorkshop ? "true" : "false").Append(',')
                     .Append("\"wsId\":").Append(JsonHelper.Quote(item.WorkshopFileId.ToString())).Append(',')
                     .Append("\"origin\":").Append(JsonHelper.Quote(item.OriginName)).Append(',')

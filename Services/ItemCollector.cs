@@ -47,16 +47,28 @@ namespace ItemListExporter.Services
                 rawItems.Add(new ItemExportRecord
                 {
                     Id = asset.id,
+                    Guid = asset.GUID.ToString("N"),
+                    AssetName = asset.name ?? string.Empty,
                     Name = string.IsNullOrWhiteSpace(asset.itemName) ? asset.name : asset.itemName.Trim(),
                     Description = CleanSingleLine(asset.itemDescription),
                     Type = asset.type.ToString(),
                     Rarity = asset.rarity.ToString(),
+                    Slot = asset.slot.ToString(),
                     SizeX = asset.size_x,
                     SizeY = asset.size_y,
+                    MaxAmount = asset.MaxAmount,
+                    CountMin = asset.countMin,
+                    CountMax = asset.countMax,
+                    QualityMin = asset.qualityMin,
+                    QualityMax = asset.qualityMax,
+                    Useable = asset.useable ?? string.Empty,
+                    CanEquip = asset.canPlayerEquip,
+                    CanUseUnderwater = asset.canUseUnderwater,
+                    IsPro = asset.isPro,
+                    MoveSpeed = asset.equipableMovementSpeedMultiplier,
                     IsWorkshop = isWorkshop,
                     WorkshopFileId = workshopId,
-                    OriginName = originName,
-                    Guid = asset.GUID.ToString("N")
+                    OriginName = originName
                 });
             }
 

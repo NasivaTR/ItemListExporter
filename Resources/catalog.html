@@ -21,6 +21,8 @@
     --green-bg: rgba(52, 211, 153, 0.12);
     --purple: #c084fc;
     --purple-bg: rgba(192, 132, 252, 0.12);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251, 191, 36, 0.12);
   }
   * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.32) transparent; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -34,21 +36,23 @@
     background: radial-gradient(800px 440px at 85% -10%, rgba(56,189,248,.13), transparent 60%),
                 radial-gradient(640px 380px at 10% 0%, rgba(192,132,252,.10), transparent 60%), var(--bg);
   }
-  .wrap { max-width: 1320px; margin: 0 auto; }
+  .wrap { max-width: 1400px; margin: 0 auto; }
   .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
   h1 { margin: 0; font-size: 1.85rem; font-weight: 750; letter-spacing: -0.03em; }
   .sub { color: var(--muted); font-size: 0.88rem; margin-top: 5px; }
+  .hero-right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
   .tabs {
     display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px;
     background: var(--solid); border: 1px solid var(--border);
   }
   .tab {
-    padding: 8px 16px; border-radius: 9px; border: none; background: transparent;
-    color: var(--muted); font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all .15s ease;
+    padding: 8px 14px; border-radius: 9px; border: none; background: transparent;
+    color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all .15s ease;
   }
   .tab:hover { color: var(--text); }
   .tab.active { background: var(--accent-bg); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(56,189,248,.28); }
+  .tab.adv-active { background: var(--purple-bg); color: var(--purple); box-shadow: inset 0 0 0 1px rgba(192,132,252,.32); }
 
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(14px); }
@@ -97,24 +101,31 @@
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; backdrop-filter: blur(14px); }
   .scroll-x { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   thead th {
-    text-align: left; padding: 12px 14px; background: rgba(10,15,25,.9); color: var(--muted);
-    font-size: 0.74rem; text-transform: uppercase; letter-spacing: .06em;
+    text-align: left; padding: 12px 13px; background: rgba(10,15,25,.9); color: var(--muted);
+    font-size: 0.73rem; text-transform: uppercase; letter-spacing: .06em;
     border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap;
   }
   thead th:hover { color: var(--text); }
   tbody tr { border-bottom: 1px solid rgba(255,255,255,.045); }
   tbody tr:last-child { border-bottom: none; }
   tbody tr:hover { background: var(--hover); }
-  td { padding: 10px 14px; vertical-align: middle; }
+  td { padding: 10px 13px; vertical-align: middle; }
 
   .id-btn {
     padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(56,189,248,.25);
     background: var(--accent-bg); color: var(--accent); font-family: ui-monospace, Consolas, monospace;
-    font-weight: 650; font-size: 0.84rem; cursor: pointer;
+    font-weight: 650; font-size: 0.83rem; cursor: pointer;
   }
   .id-btn:hover { background: rgba(56,189,248,.24); }
+
+  .guid-btn {
+    padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(251,191,36,.25);
+    background: var(--amber-bg); color: var(--amber); font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.76rem; cursor: pointer; max-width: 148px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .guid-btn:hover { background: rgba(251,191,36,.24); }
 
   .ws-link {
     position: relative; display: inline-block; max-width: 100%;
@@ -142,7 +153,12 @@
 
   .src-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .badge-van { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: var(--green-bg); color: var(--green); }
-  .desc { color: var(--muted); font-size: 0.79rem; margin-top: 2px; max-width: 390px; }
+  .mini-tag {
+    display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 0.71rem;
+    background: rgba(148,163,184,.12); color: var(--muted); margin: 2px 3px 0 0;
+  }
+  .desc { color: var(--muted); font-size: 0.78rem; margin-top: 2px; max-width: 360px; }
+  .asset-sub { color: #64748b; font-size: 0.74rem; font-family: ui-monospace, Consolas, monospace; margin-top: 2px; }
 
   .mods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; padding: 16px; }
   .mod-card {
@@ -156,11 +172,12 @@
   .mod-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
 
   .btn {
-    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-hi);
-    background: var(--solid); color: var(--text); cursor: pointer; font-size: 0.82rem;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-hi);
+    background: var(--solid); color: var(--text); cursor: pointer; font-size: 0.8rem; white-space: nowrap;
   }
   .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
   .btn:disabled { opacity: .35; cursor: default; }
+  .act-row { display: flex; gap: 6px; }
   .pager { display: flex; align-items: center; gap: 8px; }
   .hidden { display: none !important; }
 
@@ -168,8 +185,25 @@
   .rarity-RARE { color: #60a5fa; } .rarity-EPIC { color: #c084fc; }
   .rarity-LEGENDARY { color: #f472b6; } .rarity-MYTHICAL { color: #fbbf24; }
 
+  /* Item Details Modal */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 70; background: rgba(4, 7, 13, 0.78);
+    backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal {
+    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+    background: #0d1422; border: 1px solid var(--border-hi); border-radius: 18px;
+    padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.65);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .modal-head h2 { margin: 0; font-size: 1.3rem; }
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 14px 0; }
+  .spec { background: rgba(15,23,42,.8); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .spec-k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .spec-v { font-size: 0.88rem; font-weight: 600; margin-top: 4px; word-break: break-all; }
+
   .toast {
-    position: fixed; bottom: 20px; right: 20px; z-index: 60;
+    position: fixed; bottom: 20px; right: 20px; z-index: 90;
     background: #090e18; color: var(--green); border: 1px solid rgba(52,211,153,.4);
     padding: 9px 14px; border-radius: 10px; font-size: 0.84rem;
     opacity: 0; transform: translateY(8px); transition: all .16s ease; pointer-events: none;
@@ -184,9 +218,15 @@
       <h1>{{SERVER_NAME}}</h1>
       <div class="sub">Map: <strong>{{MAP_NAME}}</strong> &bull; Exported: {{EXPORTED_AT}}</div>
     </div>
-    <div class="tabs">
-      <button id="tabItems" class="tab active">ID List</button>
-      <button id="tabMods" class="tab">Loaded Workshop Mods ({{WORKSHOP_MODS}})</button>
+    <div class="hero-right">
+      <div class="tabs" title="Switch detail density">
+        <button id="modeBasic" class="tab active">Basic</button>
+        <button id="modeAdvanced" class="tab">Advanced</button>
+      </div>
+      <div class="tabs">
+        <button id="tabItems" class="tab active">ID List</button>
+        <button id="tabMods" class="tab">Loaded Workshop Mods ({{WORKSHOP_MODS}})</button>
+      </div>
     </div>
   </header>
 
@@ -199,7 +239,7 @@
 
   <div id="viewItems">
     <section class="controls">
-      <input id="search" type="search" placeholder="Search by ID, item name, mod name, or description..." />
+      <input id="search" type="search" placeholder="Search by ID, GUID, asset name, item name, mod, or description..." />
       <div id="ddSource" class="dd"></div>
       <div id="ddType" class="dd"></div>
       <div id="ddRarity" class="dd"></div>
@@ -225,12 +265,14 @@
           <thead>
             <tr>
               <th data-sort="id">ID &#8597;</th>
+              <th class="adv-col hidden">GUID</th>
               <th data-sort="name">Item Name &#8597;</th>
               <th data-sort="type">Type &#8597;</th>
               <th data-sort="rarity">Rarity &#8597;</th>
               <th>Size</th>
+              <th class="adv-col hidden">Specs &amp; Flags</th>
               <th data-sort="origin">Source / Workshop Mod &#8597;</th>
-              <th>Command</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="tbody"></tbody>
@@ -249,13 +291,29 @@
     </div>
   </div>
 </div>
+
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle">Item Details</h2>
+        <div id="mSub" class="sub"></div>
+      </div>
+      <button id="mClose" class="btn">Close</button>
+    </div>
+    <div id="mDesc" style="color:var(--muted);font-size:0.88rem;line-height:1.5;"></div>
+    <div id="mGrid" class="spec-grid"></div>
+    <div id="mActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast">Copied</div>
 
 <script>
 const ITEMS = {{ITEMS_JSON}};
 const MODS = {{MODS_JSON}};
 const el = id => document.getElementById(id);
-const state = { sortKey: 'id', sortAsc: true, page: 1, pageSize: 100, src: 'all', type: 'all', rarity: 'all', mod: 'all' };
+const state = { sortKey: 'id', sortAsc: true, page: 1, pageSize: 100, src: 'all', type: 'all', rarity: 'all', mod: 'all', adv: false };
 
 const DD_OPTS = {
   ddSource: [{ value: 'all', label: 'All Sources' }, { value: 'vanilla', label: 'Vanilla Only' }, { value: 'workshop', label: 'Workshop Only' }],
@@ -285,6 +343,14 @@ function switchTab(tab) {
   el('viewMods').classList.toggle('hidden', isItems);
   el('tabItems').classList.toggle('active', isItems);
   el('tabMods').classList.toggle('active', !isItems);
+}
+
+function setMode(isAdv) {
+  state.adv = isAdv;
+  el('modeBasic').classList.toggle('active', !isAdv);
+  el('modeAdvanced').classList.toggle('adv-active', isAdv);
+  document.querySelectorAll('.adv-col').forEach(c => c.classList.toggle('hidden', !isAdv));
+  render();
 }
 
 function buildDropdown(containerId, key, onChange) {
@@ -337,6 +403,43 @@ function selectModAndOpenList(modId) {
   switchTab('items');
 }
 
+function openDetails(id) {
+  const i = ITEMS.find(x => x.id === id);
+  if (!i) return;
+  el('mTitle').textContent = `${i.name} (ID: ${i.id})`;
+  el('mSub').textContent = `Asset Name: ${i.an || i.name} • GUID: ${i.g}`;
+  el('mDesc').textContent = i.desc || 'No description provided.';
+
+  const specs = [
+    ['Item ID', i.id],
+    ['GUID', i.g || 'N/A'],
+    ['Asset Name', i.an || 'N/A'],
+    ['Type', i.type],
+    ['Rarity', i.rarity],
+    ['Slot', i.sl || 'NONE'],
+    ['Grid Size', i.size],
+    ['Max Amount', i.ma],
+    ['Count Range', `${i.cm} - ${i.cx}`],
+    ['Quality Range', `${i.qm}% - ${i.qx}%`],
+    ['Useable', i.us || 'None'],
+    ['Equipable', i.eq ? 'Yes' : 'No'],
+    ['Underwater', i.uw ? 'Yes' : 'No'],
+    ['Steam Pro Item', i.pr ? 'Yes' : 'No'],
+    ['Move Speed Mult', `${i.sp}x`],
+    ['Source', i.ws ? `${i.origin} (${i.wsId})` : i.origin]
+  ];
+  el('mGrid').innerHTML = specs.map(([k, v]) => `<div class="spec"><div class="spec-k">${esc(k)}</div><div class="spec-v">${esc(v)}</div></div>`).join('');
+
+  el('mActions').innerHTML = `
+    <button class="btn" onclick="copyText('${i.id}')">Copy ID</button>
+    <button class="btn" onclick="copyText('${esc(i.g)}')">Copy GUID</button>
+    <button class="btn" onclick="copyText('/give ${i.id}')">Copy /give ${i.id}</button>
+    <button class="btn" onclick="copyText('/give ${esc(i.g)}')">Copy /give GUID</button>
+    ${i.ws && i.wsId !== '0' ? `<a class="btn" style="text-decoration:none;" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${encodeURIComponent(i.wsId)}" target="_blank" rel="noopener">Open Workshop</a>` : ''}
+  `;
+  el('modalBg').classList.remove('hidden');
+}
+
 function renderMods() {
   if (MODS.length === 0) {
     el('modsGrid').innerHTML = '<div style="color:var(--muted);padding:12px;">No Steam Workshop item mods detected.</div>';
@@ -363,7 +466,7 @@ function render() {
     if (state.type !== 'all' && i.type !== state.type) return false;
     if (state.rarity !== 'all' && i.rarity !== state.rarity) return false;
     if (state.mod !== 'all' && i.wsId !== state.mod) return false;
-    if (q && !`${i.id} ${i.name} ${i.origin} ${i.wsId} ${i.desc}`.toLowerCase().includes(q)) return false;
+    if (q && !`${i.id} ${i.g} ${i.an} ${i.name} ${i.origin} ${i.wsId} ${i.desc}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -395,18 +498,43 @@ function render() {
         ${i.wsId !== '0' ? `<button class="copy-id" onclick="copyText('${esc(i.wsId)}', event)" title="Copy Workshop ID">${esc(i.wsId)}</button>` : ''}
       </div>`;
     }
+
+    const guidTd = state.adv
+      ? `<td><button class="guid-btn" onclick="copyText('${esc(i.g)}', event)" title="Copy GUID: ${esc(i.g)}">${esc(i.g)}</button></td>`
+      : '';
+
+    const advFlags = state.adv
+      ? `<td>
+          <span class="mini-tag">Slot: ${esc(i.sl || 'NONE')}</span>
+          <span class="mini-tag">Max: ${i.ma}</span>
+          ${i.us ? `<span class="mini-tag">Use: ${esc(i.us)}</span>` : ''}
+          ${i.eq ? `<span class="mini-tag">Equip</span>` : ''}
+          ${i.uw ? `<span class="mini-tag">Underwater</span>` : ''}
+          ${i.pr ? `<span class="mini-tag">Pro</span>` : ''}
+        </td>`
+      : '';
+
+    const assetSub = state.adv && i.an ? `<div class="asset-sub">Asset: ${esc(i.an)}</div>` : '';
+
     return `<tr>
       <td><button class="id-btn" onclick="copyText('${i.id}', event)">${i.id}</button></td>
-      <td><strong>${esc(i.name)}</strong>${i.desc ? `<div class="desc">${esc(i.desc)}</div>` : ''}</td>
+      ${guidTd}
+      <td><strong>${esc(i.name)}</strong>${assetSub}${i.desc ? `<div class="desc">${esc(i.desc)}</div>` : ''}</td>
       <td>${esc(i.type)}</td>
       <td class="rarity-${esc(i.rarity)}">${esc(i.rarity)}</td>
       <td>${esc(i.size)}</td>
+      ${advFlags}
       <td>${srcHtml}</td>
-      <td><button class="btn" onclick="copyText('/give ${i.id}', event)">Copy /give</button></td>
+      <td><div class="act-row">
+        <button class="btn" onclick="copyText('/give ${i.id}', event)">/give</button>
+        <button class="btn" onclick="openDetails(${i.id})">Details</button>
+      </div></td>
     </tr>`;
-  }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:32px;">No matching items found.</td></tr>`;
+  }).join('') || `<tr><td colspan="${state.adv ? 9 : 7}" style="text-align:center;color:var(--muted);padding:32px;">No matching items found.</td></tr>`;
 }
 
+el('modeBasic').addEventListener('click', () => setMode(false));
+el('modeAdvanced').addEventListener('click', () => setMode(true));
 el('tabItems').addEventListener('click', () => switchTab('items'));
 el('tabMods').addEventListener('click', () => switchTab('mods'));
 el('clearModBtn').addEventListener('click', () => { state.mod = 'all'; state.page = 1; syncDropdownSelection('ddMod', 'all'); renderMods(); render(); });
@@ -414,6 +542,8 @@ el('copyAllWsBtn').addEventListener('click', () => MODS.length ? copyText(MODS.m
 el('search').addEventListener('input', () => { state.page = 1; render(); });
 el('prevBtn').addEventListener('click', () => { if (state.page > 1) { state.page--; render(); } });
 el('nextBtn').addEventListener('click', () => { state.page++; render(); });
+el('mClose').addEventListener('click', () => el('modalBg').classList.add('hidden'));
+el('modalBg').addEventListener('click', () => el('modalBg').classList.add('hidden'));
 
 document.querySelectorAll('thead th[data-sort]').forEach(th => {
   th.addEventListener('click', () => {

@@ -7,7 +7,7 @@ set "PROJECT=ItemListExporter.csproj"
 set "CONFIG=Release"
 set "TFM=net48"
 set "DLL_NAME=ItemListExporter.dll"
-set "VERSION=1.0.0"
+set "VERSION=1.1.0"
 set "ZIP_NAME=ItemListExporter-v%VERSION%.zip"
 
 echo ==========================================
