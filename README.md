@@ -23,7 +23,7 @@ Running a modded Unturned server makes it hard to keep track of hundreds or thou
 
 ## Download
 
-- Click **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** on GitHub (or open the **[release/](./release)** folder) to download **`ItemListExporter.dll`** or **`ItemListExporter-v1.1.0.zip`**.
+- Click **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** on GitHub to download **`ItemListExporter.dll`** or **`ItemListExporter-v1.1.0.zip`**.
 - Only the single `ItemListExporter.dll` file is needed — no extra libraries required.
 
 ---
@@ -47,7 +47,7 @@ Running a modded Unturned server makes it hard to keep track of hundreds or thou
 
 ## Installation
 
-1. Download **`ItemListExporter.dll`** from the **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** page (or [`release/`](./release)).
+1. Download **`ItemListExporter.dll`** from the **[Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest)** page.
 2. Place it inside your server's plugins folder:
    ```text
    U3DS/Servers/<YourServer>/Rocket/Plugins/ItemListExporter.dll
