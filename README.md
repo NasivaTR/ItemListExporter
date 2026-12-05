@@ -1,25 +1,25 @@
-# 📦 ItemListExporter
+# ItemListExporter
 
 **Export every vanilla and Workshop item on your server to TXT, CSV and a searchable HTML catalog.**
 
 ![RocketMod](https://img.shields.io/badge/RocketMod-LDM-2563eb?style=for-the-badge) [![Release](https://img.shields.io/github/v/release/NasivaTR/ItemListExporter?style=for-the-badge&color=16a34a)](https://github.com/NasivaTR/ItemListExporter/releases/latest) [![License](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](https://github.com/NasivaTR/ItemListExporter/blob/main/LICENSE)
 
-[**⬇️ Download**](https://github.com/NasivaTR/ItemListExporter/releases/latest) · [OpenMod version](https://github.com/NasivaTR/ItemListExporter.OpenMod)
+[**Download**](https://github.com/NasivaTR/ItemListExporter/releases/latest) · [OpenMod version](https://github.com/NasivaTR/ItemListExporter.OpenMod)
 
-## ✨ Features
+## Features
 
 - Runs by itself after the server and Workshop mods finish loading, then unloads.
 - `items.txt`, `items.csv`, `workshop_mods.txt` and a dark-mode `items.html` catalog.
 - Catalog with live search, filters, Basic / Advanced view, ID, GUID and `/give` copy buttons.
 - Optional Discord webhook summary.
 
-## ⚡ Setup
+## Setup
 
 1. Download the zip from [Releases](https://github.com/NasivaTR/ItemListExporter/releases/latest).
 2. Copy `ItemListExporter.dll` to `U3DS/Servers/<Server>/Rocket/Plugins/`.
 3. Restart the server, edit the files in `Plugins/ItemListExporter/`, then run `/rocket reload ItemListExporter`.
 
-## 🎮 Commands
+## Commands
 
 | Command | Permission | What it does |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Permission example:
 <Permission Cooldown="0">itemlistexporter.export</Permission>
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 `ItemListExporter.configuration.xml`
 
@@ -63,7 +63,7 @@ Permission example:
 </ItemListExporterConfiguration>
 ```
 
-## 💬 Translations
+## Translations
 
 `ItemListExporter.en.translation.xml`
 
@@ -77,12 +77,12 @@ Permission example:
 </Translations>
 ```
 
-## 📌 Good to Know
+## Good to Know
 
 - Files are written to `Plugins/ItemListExporter/Exports/`.
 - To use `/exportitems`, set `AutoUnloadAfterExport` to `false`.
 
-## 🤝 Support & Contact
+## Support & Contact
 
 Discord: `nasiva` · [Report an issue](https://github.com/NasivaTR/ItemListExporter/issues)
 
