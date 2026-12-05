@@ -19,11 +19,13 @@ namespace ItemListExporter
     {
         public static ItemListExporterPlugin Instance { get; private set; }
         private volatile bool _exportInProgress;
+        public bool IsExportInProgress => _exportInProgress;
 
         public override TranslationList DefaultTranslations => new TranslationList
         {
             { "export_started", "Exporting item list..." },
             { "export_command_success", "Exported {0} items ({1} vanilla, {2} workshop)." },
+            { "export_already_running", "An export is already in progress." },
             { "export_failed", "Export failed: {0}" }
         };
 

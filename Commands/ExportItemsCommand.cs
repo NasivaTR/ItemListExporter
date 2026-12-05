@@ -26,6 +26,16 @@ namespace ItemListExporter.Commands
                 return;
             }
 
+            if (plugin.IsExportInProgress)
+            {
+                if (caller is not ConsolePlayer)
+                {
+                    UnturnedChat.Say(caller, plugin.Translate("export_already_running"), Color.yellow);
+                }
+
+                return;
+            }
+
             bool skipWebhook = command != null
                 && command.Length > 0
                 && string.Equals(command[0], "nowebhook", StringComparison.OrdinalIgnoreCase);

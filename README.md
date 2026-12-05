@@ -72,6 +72,7 @@ Permission example:
 <Translations>
   <Translation Id="export_started" Value="Exporting item list..." />
   <Translation Id="export_command_success" Value="Exported {0} items ({1} vanilla, {2} workshop)." />
+  <Translation Id="export_already_running" Value="An export is already in progress." />
   <Translation Id="export_failed" Value="Export failed: {0}" />
 </Translations>
 ```
